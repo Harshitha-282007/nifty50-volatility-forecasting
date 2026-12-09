@@ -1,0 +1,11 @@
+series,column,rows,missing,missing_pct
+ohlc,open,7733,1,0.013
+ohlc,high,7733,1,0.013
+ohlc,low,7733,1,0.013
+ohlc,close,7733,0,0.0
+tri,tri,6824,0,0.0
+tri,ntr,6824,129,1.89
+vix,vix_open,4063,2,0.049
+vix,vix_high,4063,2,0.049
+vix,vix_low,4063,2,0.049
+vix,vix_close,4063,0,0.0

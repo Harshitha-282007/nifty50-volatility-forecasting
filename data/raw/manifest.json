@@ -1,0 +1,32 @@
+{
+  "ohlc": {
+    "file": "nifty50_ohlc.csv",
+    "downloaded_at_utc": "2026-12-07T06:41:22+00:00",
+    "requested_start": "1995-11-03",
+    "requested_end": "2026-12-07",
+    "first_date": "1995-11-03",
+    "last_date": "2026-12-04",
+    "rows": 7733,
+    "sha256": "7d67a3d54c3a43a4f799bc1c148d68240c48c865d2a67169af4e077ad69a064e"
+  },
+  "tri": {
+    "file": "nifty50_tri.csv",
+    "downloaded_at_utc": "2026-12-07T06:42:09+00:00",
+    "requested_start": "1999-06-30",
+    "requested_end": "2026-12-07",
+    "first_date": "1999-06-30",
+    "last_date": "2026-12-04",
+    "rows": 6824,
+    "sha256": "589a1450b534233f191de97eed2be359ea5b6f95062685422feea823137181d6"
+  },
+  "vix": {
+    "file": "india_vix.csv",
+    "downloaded_at_utc": "2026-12-07T06:46:37+00:00",
+    "requested_start": "2007-01-01",
+    "requested_end": "2026-12-07",
+    "first_date": "2010-07-19",
+    "last_date": "2026-12-04",
+    "rows": 4063,
+    "sha256": "4ab2ddb9ba37764fff7eabd5238c3ffcb699953753aaef0a2041ce719a52c808"
+  }
+}

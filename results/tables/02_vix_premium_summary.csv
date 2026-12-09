@@ -1,0 +1,14 @@
+,value
+n_days,4041
+first_date,2010-07-19
+last_date,2026-11-03
+mean_implied_var_daily,0.00013489200321518423
+mean_realised_var_daily,0.00010699278512991698
+mean_premium_daily,2.789921808526726e-05
+median_premium_daily,3.436490903281871e-05
+share_of_days_premium_positive,0.8092056421677802
+newey_west_t_stat,2.6101942338300357
+mean_implied_vol_pct,17.452997401633258
+mean_realised_vol_pct,14.698684961109482
+corr_implied_vs_realised_vol,0.5945483093503389
+mean_premium_daily_365_convention,2.0003920263207904e-05

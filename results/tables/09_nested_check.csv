@@ -1,0 +1,10 @@
+h,restricted,larger,eligible,reason
+1,HAR-RV,HAR-VIX,True,HAR-VIX = HAR-RV + iv; same least-squares regression on the same target
+all,GARCH,GJR-t,False,"different error distribution (normal vs Student t) and estimated by likelihood, not least squares: the MSPE adjustment is derived for nested least-squares forecasts"
+all,HAR-RV,VIX-only,False,"VIX-only is not a regression (one constant times IV, constant from a ratio of means): HAR-RV and VIX-only are not restrictions of each other"
+all,VIX-only,HAR-VIX,False,"VIX-only fixes the HAR coefficients at zero but estimates its constant by a ratio of means and has no intercept, so it is not the HAR-VIX regression with a restriction"
+all,EWMA,HV20,False,fixed rules with no estimated parameters; neither contains the other
+all,HV20,HAR-RV,False,"HV20 is a fixed rule, not a restricted regression estimated on the same target"
+all,COMB,HAR-VIX,False,COMB is an average of three different models; it is not a restriction of HAR-VIX
+5,HAR-RV,HAR-VIX,True,HAR-VIX = HAR-RV + iv; same least-squares regression on the same target
+22,HAR-RV,HAR-VIX,True,HAR-VIX = HAR-RV + iv; same least-squares regression on the same target

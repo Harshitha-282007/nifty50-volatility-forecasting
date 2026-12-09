@@ -1,0 +1,55 @@
+# Project configuration. FROZEN on 2026-12-09 (Week 4). Do not change after freezing without a LOG.md entry.
+# The analysis plan in LOG.md ([PLAN-01]) describes the same choices in words.
+
+sample:
+  start_date: 1995-11-06   # first return in the cleaned data
+  end_date: 2026-12-04     # last trading day in the data at freeze
+  train_start: 2010-07-19  # first India VIX close
+  train_end: 2018-12-31    # end of the fixed training window used by notebooks 04-07
+  test_start: 2019-01-01   # must equal oos.start
+
+# One out-of-sample period for every model. Fixed in advance; never moved after seeing results.
+oos:
+  start: 2019-01-01        # first forecast origin
+  end: 2026-12-04          # last forecast origin (origins whose h-day target is not yet complete are not scored)
+
+horizons: [1, 5, 22]       # trading days; the forecast is the MEAN daily variance over t+1 ... t+h
+
+engine:
+  reestimate: monthly      # first trading day of each month, using data up to the previous close
+  window: expanding        # main design, starting at sample.train_start
+  rolling_windows: [1000, 1500]   # Week 7 robustness only
+  min_train_obs: 1000      # every model needs at least this many training days at every refit
+  causal_check: true       # re-forecast the first origin of each month from truncated data and compare
+
+models: [GARCH, GJR-t, EWMA, HV20, VIX-only, HAR-RV, HAR-VIX, COMB]
+combination:
+  name: COMB
+  members: [GJR-t, HAR-RV, HAR-VIX]   # equal-weighted average of the variance forecasts
+ewma_lambda: 0.94          # RiskMetrics value, not estimated
+vix_day_count: 252         # IV = (VIX/100)^2 / 252
+
+targets: [target_r2, target_pk]       # proxies: mean r2 (primary) and mean Parkinson variance (robustness)
+primary_target: target_r2
+
+losses:
+  primary: QLIKE
+  secondary: [MSE, MAE]
+
+tests:
+  diebold_mariano:
+    lags: "(h - 1) + floor(4 (T/100)^(2/9))"   # at least h - 1; see src.models.har.hac_lags
+    benchmark: GARCH
+  model_confidence_set: {alpha: 0.10, n_boot: 2000, block: "max(10, 2h)", seed: 0}
+  non_overlapping_check: every h-th origin
+  encompassing: "RV = a + b1 GARCH + b2 HAR-RV + b3 IV, HAC errors"
+
+# Subperiods are chosen by date from events, before any loss is looked at.
+subperiods:
+  crash: [2020-02-20, 2020-06-30]      # COVID-19 sell-off; the window given in the Week 4 plan
+  aftermath: [2020-07-01, 2020-12-31]
+  calm: rest                           # excluding origins whose target window overlaps the crash
+  vix_regimes: "terciles of India VIX in the TRAINING sample (src.evaluation.vix_regimes)"
+
+strategy:
+  status: NOT FROZEN     # the Week 6 strategy parameters have not been specified yet

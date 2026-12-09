@@ -1,0 +1,12 @@
+series,date,column,issue,raw_value,action
+ohlc,1996-10-30,open,not published ('-'),-,left blank
+ohlc,1996-10-30,high,not published ('-'),-,left blank
+ohlc,1996-10-30,low,not published ('-'),-,left blank
+tri,1999-10-23,(whole row),trading day missing from file,,left blank
+vix,2021-02-12,vix_open,zero value,0.0,set to blank
+vix,2021-02-12,vix_high,zero value,0.0,set to blank
+vix,2021-02-12,vix_low,zero value,0.0,set to blank
+vix,2021-03-30,vix_open,zero value,0.0,set to blank
+vix,2021-03-30,vix_high,zero value,0.0,set to blank
+vix,2021-03-30,vix_low,zero value,0.0,set to blank
+vix,2024-03-02,(whole row),trading day missing from file,,left blank

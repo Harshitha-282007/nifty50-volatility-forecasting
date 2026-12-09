@@ -1,0 +1,5 @@
+h,reason,n,origins
+1,proxy not available (the h-day window extends beyond the data),1,2026-12-04
+1,proxy <= 0 (QLIKE undefined),1,2024-05-07
+5,proxy not available (the h-day window extends beyond the data),5,"2026-11-30, 2026-12-01, 2026-12-02, 2026-12-03, 2026-12-04"
+22,proxy not available (the h-day window extends beyond the data),22,"2026-11-04, 2026-11-05, 2026-11-06, 2026-11-08, 2026-11-09 ..."
