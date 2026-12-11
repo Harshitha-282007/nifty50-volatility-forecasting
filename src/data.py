@@ -65,3 +65,17 @@ def load_engine_data(start: str | None = None) -> pd.DataFrame:
     out = s[["r", "r2", "parkinson"]].copy()
     out["vix_close"] = df.vix_close.ffill(limit=1).reindex(out.index)
     return out.loc[start or train_start:]
+
+
+def load_engine_range_data(start: str | None = None) -> pd.DataFrame:
+    """Exploratory walk-forward inputs adding P, GK, RS (5 Oct 2012 blanked as in range_har)."""
+    from .estimators import garman_klass, parkinson, rogers_satchell
+
+    train_start, _, _ = load_periods()
+    base = load_engine_data(start)
+    df = pd.read_csv(ROOT / "data" / "processed" / "merged_daily.csv", index_col="date", parse_dates=True)
+    for col, fn in [("P", parkinson), ("GK", garman_klass), ("RS", rogers_satchell)]:
+        s = fn(df).reindex(base.index)
+        s.loc["2012-10-05"] = np.nan
+        base[col] = s
+    return base.loc[start or train_start:]

@@ -149,3 +149,32 @@ def default_models(day_count: float = DAY_COUNT, ewma_lambda: float = 0.94) -> l
     """The frozen model list (COMB is added afterwards from the table)."""
     return [GarchModel(), GjrTModel(), EwmaModel(ewma_lambda), Hv20Model(), VixOnlyModel(day_count),
             HarModel(False, day_count), HarModel(True, day_count)]
+
+
+class RangeHarModel(HarModel):
+    """Exploratory: HAR / HAR-VIX using range estimator `measure` ('P', 'GK', 'RS') to forecast mean r2."""
+
+    def __init__(self, measure: str, with_vix: bool, day_count: float = DAY_COUNT):
+        super().__init__(with_vix=with_vix, day_count=day_count)
+        self.measure = measure
+        self.name = f"HAR-{measure}-VIX" if with_vix else f"HAR-{measure}"
+
+    def _features(self, data):
+        iv = implied_variance(data.vix_close, self.day_count) if self.with_vix else None
+        return regressors(har_components(data[self.measure]), iv)
+
+    def fit(self, data, horizons):
+        x = self._features(data)
+        self.fits_ = {}
+        for h in horizons:
+            y = har_target(data.r2, h)
+            ok = x.notna().all(axis=1) & y.notna()
+            fit = fit_har(self.name, self.measure, h, x[ok], y[ok], self.with_vix)
+            r2_m = data.r2.rolling(22).mean()
+            fit.floor = float(r2_m.loc[ok].min())
+            self.fits_[h] = fit
+
+
+def exploratory_range_models(day_count: float = DAY_COUNT) -> list:
+    """Exploratory range-based HAR and HAR-VIX models (not in the frozen Week 4 list)."""
+    return [RangeHarModel(m, v, day_count) for m in ("P", "GK", "RS") for v in (False, True)]

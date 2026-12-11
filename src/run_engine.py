@@ -11,10 +11,10 @@ import time
 
 import pandas as pd
 
-from .data import ROOT, load_config, load_engine_data, load_horizons, load_oos
-from .engine import forecast_columns, forecast_table, non_overlapping, shift_diagnostic
+from .data import ROOT, load_config, load_engine_data, load_engine_range_data, load_horizons, load_oos
+from .engine import forecast_columns, forecast_table, non_overlapping, shift_diagnostic, walk_forward
 from .evaluation import loss_summary
-from .models.engine_models import default_models
+from .models.engine_models import default_models, exploratory_range_models
 
 TABLES = ROOT / "results" / "tables"
 
@@ -50,7 +50,38 @@ def main(window: int | None = None):
     return table, log, sc
 
 
+def run_exploratory_range(window: int | None = None):
+    """Run the 6 exploratory range-HAR / range-HAR-VIX models through walk_forward and score on target_r2."""
+    cfg = load_config()
+    start, end = load_oos()
+    suffix = f"_roll{window}" if window else ""
+    t0 = time.time()
+    range_fc, range_log = walk_forward(
+        exploratory_range_models(cfg["vix_day_count"]),
+        load_engine_range_data(),
+        load_horizons(),
+        start,
+        end,
+        window=window,
+        min_train=cfg["engine"]["min_train_obs"],
+        causal_check=cfg["engine"]["causal_check"],
+    )
+    base = pd.read_csv(TABLES / f"08_forecast_table{suffix}.csv", parse_dates=["origin"]).set_index(["origin", "h"])
+    joined = range_fc.join(base[["target_r2", "target_pk"]], how="inner")
+    sc = scores(joined)
+    joined.to_csv(TABLES / f"08_exploratory_range_forecasts{suffix}.csv")
+    range_log.to_csv(TABLES / f"08_exploratory_range_fit_log{suffix}.csv", index=False)
+    sc.to_csv(TABLES / f"08_exploratory_range_scores{suffix}.csv", index=False)
+    print(f"Exploratory range-HAR: {len(joined)} rows, {range_log.refit_date.nunique()} refits, {time.time() - t0:.1f}s")
+    return joined, range_log, sc
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--window", type=int, default=None)
-    main(ap.parse_args().window)
+    ap.add_argument("--exploratory-range", action="store_true")
+    args = ap.parse_args()
+    if args.exploratory_range:
+        run_exploratory_range(args.window)
+    else:
+        main(args.window)
