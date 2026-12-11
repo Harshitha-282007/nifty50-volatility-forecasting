@@ -52,4 +52,24 @@ subperiods:
   vix_regimes: "terciles of India VIX in the TRAINING sample (src.evaluation.vix_regimes)"
 
 strategy:
-  status: NOT FROZEN     # the Week 6 strategy parameters have not been specified yet
+  status: FROZEN 2026-12-10 (Week 6)   # parameters chosen by the owner on this date, before any strategy result was computed
+  target_vol: 0.15404998582310550      # annualised: sample std (ddof=1) of daily Nifty log returns, sample.train_start..sample.train_end
+                                       # (2,098 days) x sqrt(252). Recomputed and checked by tests; never uses out-of-sample data.
+  day_count: 252
+  max_exposure: 1.0                    # L_max, no leverage
+  cost_per_unit: 0.001                 # c = 10 bps (0.10%) per unit of exposure traded, applied to |w_t - w_(t-1)|
+  rebalance: daily                     # exposure recomputed every trading day from that day's close forecast
+  initial_exposure: 0.0                # start in cash: the first position is bought at cost c * w_0 (buy-and-hold pays c once as well)
+  risk_free_annual: 0.06               # ASSUMPTION: constant 6% p.a. (no T-bill series in the repo); daily = (1 + rf)^(1/252) - 1
+  returns: Nifty 50 total-return index (TRI), simple daily returns; the cash leg earns the daily risk-free rate
+  forecast_horizons: [1, 22]           # Investigation F; forecasts are the engine's mean DAILY variance over t+1..t+h
+
+risk:
+  status: FROZEN 2026-12-10 (Week 6)
+  tail_probs: [0.01, 0.05]
+  mean: zero                           # every model in the engine is zero-mean, so mu_hat = 0 for all (parametric and FHS)
+  fhs_pool: "expanding: in-sample standardised residuals of the first training window (seed) + every out-of-sample residual realised before the origin"
+  es_test: {n_boot: 10000, seed: 0, min_exceedances: 5, alternative: "mean > 0 (ES too low)"}
+
+bootstrap:
+  sharpe: {method: circular moving-block, block_length: 22, n_boot: 5000, seed: 0, ci: 0.95, sensitivity_blocks: [5, 44]}

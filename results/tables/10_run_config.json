@@ -1,0 +1,47 @@
+{
+ "strategy": {
+  "status": "FROZEN 2026-12-10 (Week 6)",
+  "target_vol": 0.1540499858231055,
+  "day_count": 252,
+  "max_exposure": 1.0,
+  "cost_per_unit": 0.001,
+  "rebalance": "daily",
+  "initial_exposure": 0.0,
+  "risk_free_annual": 0.06,
+  "returns": "Nifty 50 total-return index (TRI), simple daily returns; the cash leg earns the daily risk-free rate",
+  "forecast_horizons": [
+   1,
+   22
+  ]
+ },
+ "risk": {
+  "status": "FROZEN 2026-12-10 (Week 6)",
+  "tail_probs": [
+   0.01,
+   0.05
+  ],
+  "mean": "zero",
+  "fhs_pool": "expanding: in-sample standardised residuals of the first training window (seed) + every out-of-sample residual realised before the origin",
+  "es_test": {
+   "n_boot": 10000,
+   "seed": 0,
+   "min_exceedances": 5,
+   "alternative": "mean > 0 (ES too low)"
+  }
+ },
+ "bootstrap": {
+  "sharpe": {
+   "method": "circular moving-block",
+   "block_length": 22,
+   "n_boot": 5000,
+   "seed": 0,
+   "ci": 0.95,
+   "sensitivity_blocks": [
+    5,
+    44
+   ]
+  }
+ },
+ "rf_daily": 0.00023125256064071564,
+ "best_qlike_h1": "COMB"
+}

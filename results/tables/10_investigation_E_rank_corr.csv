@@ -1,0 +1,13 @@
+p,sample,qlike_vs,spearman_rho,p_value,n_models,note
+0.01,all 8 models,rank_cov_error,0.09759000729485333,0.818177202735276,8,few models: very low power
+0.01,all 8 models,rank_tick,0.5952380952380953,0.11952980613879262,8,few models: very low power
+0.01,all 8 models,rank_cc_p,0.09759000729485333,0.818177202735276,8,few models: very low power
+0.01,"excluding HAR-VIX (floored on 28% of h=1 origins, LOG EXP-07)",rank_cov_error,-0.37062465833055064,0.41311620025516577,7,few models: very low power
+0.01,"excluding HAR-VIX (floored on 28% of h=1 origins, LOG EXP-07)",rank_tick,0.39285714285714296,0.38331687042697266,7,few models: very low power
+0.01,"excluding HAR-VIX (floored on 28% of h=1 origins, LOG EXP-07)",rank_cc_p,-0.37062465833055064,0.41311620025516577,7,few models: very low power
+0.05,all 8 models,rank_cov_error,0.3113828280974473,0.45279875742633735,8,few models: very low power
+0.05,all 8 models,rank_tick,0.880952380952381,0.0038503204637324014,8,few models: very low power
+0.05,all 8 models,rank_cc_p,0.0,1.0,8,few models: very low power
+0.05,"excluding HAR-VIX (floored on 28% of h=1 origins, LOG EXP-07)",rank_cov_error,-0.03603749850782236,0.938860561394214,7,few models: very low power
+0.05,"excluding HAR-VIX (floored on 28% of h=1 origins, LOG EXP-07)",rank_tick,0.8214285714285715,0.023448808345691505,7,few models: very low power
+0.05,"excluding HAR-VIX (floored on 28% of h=1 origins, LOG EXP-07)",rank_cc_p,-0.5,0.25316999510032273,7,few models: very low power

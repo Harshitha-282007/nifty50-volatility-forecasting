@@ -1,0 +1,14 @@
+check,value,ok
+seed fit reproduces the engine's first forecast (GARCH),0.0,True
+seed fit reproduces the engine's first forecast (GJR-t),0.0,True
+seed fit reproduces the engine's first forecast (EWMA),0.0,True
+seed fit reproduces the engine's first forecast (HV20),0.0,True
+seed fit reproduces the engine's first forecast (VIX-only),0.0,True
+seed fit reproduces the engine's first forecast (HAR-RV),2.220446049250313e-16,True
+seed fit reproduces the engine's first forecast (HAR-VIX),0.0,True
+seed fit reproduces the engine's first forecast (COMB),0.0,True
+"all VaR series cover identical origins (first, last, n)",1,True
+all strategies cover identical return dates,1,True
+first strategy return date is after first origin,2019-01-02,True
+config target_vol equals training-window std x sqrt(252),0.1540499858231055,True
+no exposure above L_max / negative,1.0,True

@@ -83,3 +83,11 @@ python -m src.run_week5        # about 15 seconds; reads 08_forecast_table.csv, 
 * `src/forecast_eval.py`: QLIKE (x/f - ln(x/f) - 1) and MSE, the common evaluation dataset with documented exclusions, loss tables and ratios to GARCH, Diebold-Mariano with the Harvey-Leybourne-Newbold correction, Mincer-Zarnowitz with a Wald test, Clark-West (nested pairs only, verified from the fit log), encompassing regression. All standard errors are Newey-West. The Model Confidence Set is `src/mcs.py`.
 * `src/run_week5.py`: runs everything per horizon, draws the loss-ratio-by-horizon figure and writes `results/week5_report.md`. The conclusions section of the report is hand-written in `results/week5_conclusions.md`.
 * Tests: `tests/test_forecast_eval.py` (hand-checked loss values, invalid-input errors, exclusions and alignment, DM size and power under MA(h-1) dependence, HLN factor, MZ and encompassing recovery, Clark-West hand value and power, nesting check, reproducibility of the pipeline with a fixed seed). Decisions and results: LOG.md, EXP-08.
+
+## Week 6: VaR / ES and the volatility-targeted portfolio
+
+```
+python -m src.run_week6        # about 1 minute; tables results/tables/10_*.csv, figures results/figures/10_*.png
+```
+
+Reads the Week 4 forecast table; nothing from Weeks 3-5 is modified. Method, formulas, assumptions, tests and limitations: `week6_implementation.md`; Investigations E and F: `results/week6_findings.md`. Strategy parameters (target vol, L_max, cost, risk-free) are frozen in `config.yaml` (the risk-free rate is a placeholder). Tests: `tests/test_risk.py`, `tests/test_strategy.py`.

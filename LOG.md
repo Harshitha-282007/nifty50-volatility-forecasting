@@ -77,7 +77,7 @@ Machine-readable copy: `config.yaml`. Anything added after this date is labelled
 - **Losses:** QLIKE (primary, robust to a noisy proxy), MSE and MAE (secondary). Ratios for squared losses, differences for QLIKE (it can be negative).
 - **Tests:** Diebold-Mariano against GARCH with Newey-West lag (h-1) + floor(4 (T/100)^(2/9)) = 7, 11, 28 at T about 2,000 (always at least h-1); Model Confidence Set 90% (circular block bootstrap, 2000 draws, block max(10, 2h)); every-h-th-origin (non-overlapping) check; encompassing regression RV = a + b1 GARCH + b2 HAR-RV + b3 IV with HAC errors.
 - **Subperiods (chosen by date, from events):** crash 2020-02-20 to 2020-06-30 (the window in the Week 4 plan; EXP-06 used 1 Feb to 30 Jun, which was a different, earlier choice); aftermath 2020-07-01 to 2020-12-31; calm = the rest, excluding origins whose target window overlaps the crash; VIX regimes by terciles of the training sample.
-- **Strategy parameters for Week 6:** NOT FROZEN. They have not been specified. `config.yaml: strategy.status` says so. The gate is not fully met until they are added and dated.
+- **Strategy parameters for Week 6:** NOT FROZEN at this date. Frozen later on 2026-12-10 (before any strategy result): see EXP-09 and `config.yaml: strategy`.
 
 ## [EXP-07] Walk-forward engine (Week 4) — 2026-12-09
 **Context:** one engine for every out-of-sample forecast. `src/engine.py` (engine, targets, diagnostics), `src/models/engine_models.py` (GARCH, GJR-t, EWMA, HV20, VIX-only, HAR-RV, HAR-VIX), `src/run_engine.py`, `tests/test_engine.py` (21 tests). Table: `results/tables/08_forecast_table.csv`, 1,966 origins x 3 horizons; also 08_fit_log, 08_scores, 08_scores_nonoverlap, 08_shift_diagnostic.
@@ -101,6 +101,12 @@ Machine-readable copy: `config.yaml`. Anything added after this date is labelled
 **B:** VIX's benefit varies with horizon, but does not simply grow: QLIKE advantage and the gain in HAR (Clark-West, MSE ratio) peak at h = 5; the encompassing t on VIX (2.20, 2.94, 3.65) and long-horizon calibration (only VIX-based forecasts pass Mincer-Zarnowitz at h = 22) rise with horizon.
 **C:** VIX survives alongside GARCH and HAR at every horizon (b3 p = 0.028, 0.003, < 0.001); Clark-West agrees (p = 0.034, 0.021, 0.042). GARCH and HAR forecasts are 0.87 to 0.97 correlated (VIF up to 26), so their own coefficients are unreliable. The h = 1 p-value would not survive a Bonferroni correction over three horizons.
 **Caveats:** noisy proxy so "not rejected" mostly reflects low power; overlap (89 non-overlapping origins at h = 22); borderline p-values (0.049 to 0.055); this period was already seen in EXP-05 to EXP-07, so results are exploratory in the sense of PLAN-01; HAR-VIX floor unresolved.
+
+## [EXP-09] Week 6: VaR / ES backtests and the volatility-targeted portfolio - 2026-12-10
+**Context:** `src/risk.py`, `src/strategy.py`, `src/run_week6.py`, `src/plots_week6.py`, `tests/test_risk.py`, `tests/test_strategy.py`; outputs `results/tables/10_*`, `results/figures/10_*`, `results/week6_findings.md`; full description in `week6_implementation.md`. Weeks 3-5 code and outputs unchanged; 145 tests pass.
+**Decisions (strategy parameters, frozen by the owner on 2026-12-10 before any strategy was run):** sigma_target = 15.405% (training-window std x sqrt 252, 2,098 days to 2018-12-31); L_max = 1.0; c = 10 bps per unit traded; constant 6% p.a. risk-free (PLACEHOLDER, no T-bill series); daily rebalancing; start from cash.
+**Decisions (mine, to approve):** mu = 0 for all models; FHS also for non-GARCH models; FHS pool seeded with in-sample residuals of the first fit; block length 22; ES test B = 10,000, min 5 exceptions; raw VIX reported as a separate signal.
+**Status of results:** exploratory (the OOS period was already seen). See `results/week6_findings.md`.
 
 ## Surprise log
 One line each; surprises are where research questions come from. See the section at the end of this file.

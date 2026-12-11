@@ -185,7 +185,7 @@ The engine only produces the table. Evaluation reads the table. The plan below i
 | `ewma_lambda`, `vix_day_count` | 0.94, 252 |
 | `targets`, `primary_target` | proxies |
 | `losses`, `tests`, `subperiods` | the evaluation plan |
-| `strategy` | **not yet specified** (Week 6) |
+| `strategy`, `risk`, `bootstrap` | frozen 2026-12-10 (Week 6); see `week6_implementation.md` |
 
 ---
 
